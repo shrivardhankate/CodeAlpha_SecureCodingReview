@@ -1,62 +1,109 @@
-# Task Manager — Python Full Stack Web Application
+# Secure Coding Review – Django Task Manager
 
-A full stack task management application built using Python, Django and Django REST Framework.
+**CodeAlpha Cybersecurity Internship – Task 3**
 
-## Features
+## Project Overview
 
-- User registration, login and logout
-- Task creation, editing, completion and deletion
-- Search and filtering
-- Task priorities and deadlines
-- User-specific dashboards
-- RESTful CRUD APIs
-- Authentication and access control
-- Automated testing
+This project performs a secure coding review of a Python Django Task Manager application. The objective is to identify potential security weaknesses, review existing security controls, and recommend improvements.
 
-## Technology Stack
+## Technologies Used
 
-- Frontend: HTML, CSS, JavaScript
-- Backend: Python, Django
-- Database: SQLite / PostgreSQL
-- API: Django REST Framework
-- Testing: Django TestCase
-- Version Control: Git and GitHub
+- Python
+- Django 5.2.20
+- Django REST Framework
+- SQLite
+- Git and GitHub
 
-## Security Features
+## Security Areas Reviewed
 
+- Authentication and authorization
+- User-specific task access
+- Cross-user API access protection
 - CSRF protection
-- Password hashing
-- User-specific access control
-- IDOR protection through ownership checks
+- Password validation
+- Environment variable and secret-key management
+- Production security settings
 - Input validation
-- Authenticated REST APIs
-- Environment-based secret management
 
-## Installation
+## Security Improvements and Testing
 
-1. Clone the repository.
-2. Create and activate a Python virtual environment.
-3. Install dependencies using `pip install -r requirements.txt`.
-4. Copy `.env.example` to `.env` and configure a secret key.
-5. Run `python manage.py migrate`.
-6. Run `python manage.py runserver`.
+The review includes:
 
-## API Endpoints
+- API authorization tests preventing users from modifying or deleting another user's tasks.
+- User-specific task filtering.
+- Environment-file protection through `.gitignore`.
+- Review of Django production security settings.
+- Review of authentication and API configuration.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | /api/tasks/ | List tasks |
-| POST | /api/tasks/ | Create task |
-| GET | /api/tasks/{id}/ | Retrieve task |
-| PATCH | /api/tasks/{id}/ | Update task |
-| DELETE | /api/tasks/{id}/ | Delete task |
+## Security Audit Report
 
-## Run Tests
+See **[SECURITY_AUDIT.md](SECURITY_AUDIT.md)** for the review scope, observations, recommendations, and test results.
 
-`python manage.py test tasks`
+## Run the Project Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/shrivardhankate/CodeAlpha_SecureCodingReview.git
+cd CodeAlpha_SecureCodingReview
+```
+
+Create and activate a virtual environment, then install dependencies:
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Configure the required environment variables using a private `.env` file. Refer to `.env.example` for the expected configuration.
+
+Run migrations:
+
+```bash
+python manage.py migrate
+```
+
+Start the development server:
+
+```bash
+python manage.py runserver
+```
+
+## Run Security Tests
+
+Execute:
+
+```bash
+python manage.py test tasks
+```
+
+**Test result:** 12 tests passed in the reviewed local test run.
+
+## Project Structure
+
+```text
+CodeAlpha_SecureCodingReview/
+├── config/
+├── tasks/
+├── SECURITY_AUDIT.md
+├── manage.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+## Scope and Disclaimer
+
+This project is an educational secure coding review conducted as part of the CodeAlpha Cybersecurity Internship.
+
+The review is based on the application code and automated tests examined. It is not a full penetration test or a guarantee that the application is free from vulnerabilities.
 
 ## Author
 
-Shrivardhan Kate
+**Shrivardhan Kate**
 
-Developed as a practical Python Full Stack Development project with a focus on secure web application development.
+- GitHub: https://github.com/shrivardhankate
+- LinkedIn: https://www.linkedin.com/in/shrivardhan-kate/
+- Email: kateshrivardhan@gmail.com
