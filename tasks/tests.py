@@ -1,4 +1,3 @@
-
 from django.test import TestCase
 from django.contrib.auth.models import User
 from django.urls import reverse
@@ -110,3 +109,28 @@ class TaskManagerTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 404)
+    def test_api_cannot_update_other_users_task(self):
+        self.client.force_login(self.other_user)
+
+        response = self.client.patch(
+            f'/api/tasks/{self.task.id}/',
+            {'title': 'Hacked Task'},
+            content_type='application/json'
+        )
+
+        self.assertEqual(response.status_code, 404)
+
+        self.task.refresh_from_db()
+        self.assertEqual(self.task.title, 'Learn Django')
+
+    def test_api_cannot_delete_other_users_task(self):
+        self.client.force_login(self.other_user)
+
+        response = self.client.delete(
+            f'/api/tasks/{self.task.id}/'
+        )
+
+        self.assertEqual(response.status_code, 404)
+        self.assertTrue(
+            Task.objects.filter(id=self.task.id).exists()
+        )
